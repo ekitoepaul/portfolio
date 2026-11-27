@@ -6,9 +6,12 @@
   --color-primary: #17365d;
   --color-primary-dark: #102844;
   --color-accent: #c58b36;
+  --color-success: #15803d;
 
   --color-background: #f7f8fa;
   --color-surface: #ffffff;
+  --color-surface-alt: #eef2f7;
+  --color-badge: #e7eef7;
   --color-text: #263238;
   --color-muted: #64748b;
   --color-border: #dce2e8;
@@ -30,9 +33,8 @@
   --shadow-card: 0 4px 16px rgb(0 0 0 / 8%);
 }
 
-
 /* ------------------------------------------------
-   2. GLOBAL RESET
+   2. GLOBAL RESET AND BASE STYLES
    ------------------------------------------------ */
 
 *,
@@ -63,6 +65,15 @@ body {
   background-color: var(--color-background);
 }
 
+main {
+  flex: 1;
+  min-width: 0;
+}
+
+section {
+  min-width: 0;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -79,17 +90,19 @@ a:hover {
   color: var(--color-accent);
 }
 
+a,
 button,
 input,
+select,
 textarea {
-  font: inherit;
+  min-width: 0;
 }
 
 button,
 input,
-textarea,
-a {
-  min-width: 0;
+select,
+textarea {
+  font: inherit;
 }
 
 p,
@@ -126,11 +139,6 @@ ul {
   padding-left: 1.5rem;
 }
 
-section {
-  min-width: 0;
-}
-
-
 /* ------------------------------------------------
    3. ACCESSIBILITY
    ------------------------------------------------ */
@@ -138,6 +146,7 @@ section {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 4px;
@@ -158,9 +167,8 @@ textarea:focus-visible {
   }
 }
 
-
 /* ------------------------------------------------
-   4. MAIN CONTAINER
+   4. LAYOUT CONTAINERS
    ------------------------------------------------ */
 
 .container {
@@ -178,14 +186,19 @@ textarea:focus-visible {
   margin-bottom: var(--space-4);
 }
 
+.contact-intro {
+  max-width: 800px;
+  margin-bottom: var(--space-4);
+}
 
 /* ------------------------------------------------
-   5. HEADER AND NAVIGATION - FLEXBOX
+   5. HEADER, NAVIGATION AND FOOTER
    ------------------------------------------------ */
 
-.site-header {
-  background-color: var(--color-primary-dark);
+.site-header,
+.site-footer {
   color: white;
+  background-color: var(--color-primary-dark);
 }
 
 .header-inner {
@@ -242,22 +255,9 @@ textarea:focus-visible {
   background-color: rgb(255 255 255 / 15%);
 }
 
-
-/* ------------------------------------------------
-   6. STICKY FOOTER - FLEXBOX
-   ------------------------------------------------ */
-
-main {
-  flex: 1;
-  min-width: 0;
-}
-
 .site-footer {
   margin-top: auto;
   padding: 1.5rem 1rem;
-
-  color: white;
-  background-color: var(--color-primary-dark);
   text-align: center;
 }
 
@@ -265,9 +265,8 @@ main {
   margin: 0;
 }
 
-
 /* ------------------------------------------------
-   7. BUTTONS
+   6. BUTTONS AND LINKS
    ------------------------------------------------ */
 
 .button {
@@ -301,8 +300,71 @@ main {
 
 .button-outline:hover {
   color: white;
+  background-color: var(--color-primary);
 }
 
+.card-link {
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 1rem;
+
+  display: inline-flex;
+  align-items: center;
+
+  font-weight: 700;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.project-links .button {
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+}
+
+.submit-button {
+  width: 100%;
+}
+
+/* ------------------------------------------------
+   7. IMAGES AND FIGURES
+   ------------------------------------------------ */
+
+figure {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+figure img {
+  width: 100%;
+  max-width: 1200px;
+  object-fit: contain;
+  border-radius: var(--radius-medium);
+}
+
+figure figcaption {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.hero-image img,
+.about-sidebar img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-medium);
+}
+
+.hero-image img {
+  max-height: 450px;
+}
 
 /* ------------------------------------------------
    8. HOMEPAGE HERO - GRID
@@ -346,28 +408,13 @@ main {
   margin: 0;
 }
 
-.hero-image img {
-  width: 100%;
-  max-height: 450px;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-medium);
-}
-
-figure figcaption {
-  margin-top: 0.75rem;
-  color: var(--color-muted);
-  font-size: 0.9rem;
-  text-align: center;
-}
-
-
 /* ------------------------------------------------
-   9. RESOURCE AND SKILLS LISTS
+   9. LISTS
    ------------------------------------------------ */
 
 .resource-list,
-.skills-list {
+.skills-list,
+.contact-list {
   padding-left: 1.25rem;
 }
 
@@ -376,11 +423,19 @@ figure figcaption {
   padding-block: 0.35rem;
 }
 
+.contact-list li {
+  padding-block: 0.4rem;
+}
+
+.contact-list a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .skills-list {
   display: grid;
   gap: 0.5rem;
 }
-
 
 /* ------------------------------------------------
    10. ABOUT PAGE - GRID TEMPLATE AREAS
@@ -388,21 +443,27 @@ figure figcaption {
 
 .about-layout {
   display: grid;
-
   grid-template-columns: minmax(0, 1fr);
-
   grid-template-areas:
     "story"
     "sidebar"
     "motivation"
     "skills"
     "goals";
-
   gap: var(--space-4);
 }
 
 .about-story {
   grid-area: story;
+}
+.about-motivation {
+  grid-area: motivation;
+}
+.about-skills {
+  grid-area: skills;
+}
+.about-goals {
+  grid-area: goals;
 }
 
 .about-sidebar {
@@ -410,57 +471,46 @@ figure figcaption {
   min-width: 0;
 }
 
-.about-motivation {
-  grid-area: motivation;
-}
-
-.about-skills {
-  grid-area: skills;
-}
-
-.about-goals {
-  grid-area: goals;
-}
-
 .about-sidebar figure {
   margin: 0;
 }
 
-.about-sidebar img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-medium);
-}
-
-
 /* ------------------------------------------------
-   11. PROJECTS GRID
+   11. CARDS (PROJECTS AND CONTACT)
    ------------------------------------------------ */
 
-.projects-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-
-  gap: var(--space-3);
-  align-items: stretch;
-}
-
-.project-card {
+.project-card,
+.contact-details,
+.contact-form-section {
   min-width: 0;
-
-  display: flex;
-  flex-direction: column;
-
-  overflow: hidden;
 
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-medium);
 
   box-shadow: var(--shadow-card);
+}
+
+.contact-details,
+.contact-form-section {
+  padding: 1.5rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.project-card--featured {
+  grid-column: 1 / -1;
 }
 
 .project-image {
@@ -472,6 +522,28 @@ figure figcaption {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+
+/* Full, uncropped app screenshot (Kazi List) */
+.project-image--screenshot {
+  padding: var(--space-2);
+  background-color: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-image--screenshot img {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  margin-inline: auto;
+
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
 }
 
 .project-content {
@@ -504,24 +576,17 @@ figure figcaption {
   padding: 0.3rem 0.8rem;
 
   color: var(--color-primary);
-  background-color: #e7eef7;
+  background-color: var(--color-badge);
 
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 700;
 }
 
-.card-link {
-  min-height: 44px;
-  margin-top: auto;
-  padding-top: 1rem;
-
-  display: inline-flex;
-  align-items: center;
-
-  font-weight: 700;
+.badge-live {
+  color: #ffffff;
+  background-color: var(--color-success);
 }
-
 
 /* ------------------------------------------------
    12. PROJECT SUMMARY TABLE
@@ -565,34 +630,9 @@ tbody th {
   color: var(--color-primary-dark);
 }
 
-
 /* ------------------------------------------------
-   13. IMAGE RESPONSIVENESS
+   13. CONTACT PAGE AND FORM - GRID
    ------------------------------------------------ */
-
-figure {
-  max-width: 1200px;
-  margin-inline: auto;
-}
-
-figure img {
-  display: block;
-  width: 100%;
-  max-width: 1200px;
-  height: auto;
-  object-fit: contain;
-  border-radius: var(--radius-medium);
-}
-
-
-/* ------------------------------------------------
-   14. CONTACT PAGE LAYOUT
-   ------------------------------------------------ */
-
-.contact-intro {
-  max-width: 800px;
-  margin-bottom: var(--space-4);
-}
 
 .contact-layout {
   display: grid;
@@ -600,48 +640,6 @@ figure img {
   gap: var(--space-4);
   align-items: start;
 }
-
-.contact-details,
-.contact-form-section {
-  min-width: 0;
-  padding: 1.5rem;
-
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-medium);
-
-  box-shadow: var(--shadow-card);
-}
-
-/* Contact links */
-.contact-list a {
-  color: var(--color-primary);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.contact-list a:hover {
-  color: var(--color-accent);
-}
-
-.contact-list a:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 4px;
-}
-
-.contact-list {
-  padding-left: 1.25rem;
-}
-
-.contact-list li {
-  padding-block: 0.4rem;
-}
-
-
-/* ------------------------------------------------
-   15. RESPONSIVE CONTACT FORM - GRID
-   ------------------------------------------------ */
 
 .contact-form {
   display: grid;
@@ -669,7 +667,6 @@ figure img {
 .form-group input,
 .form-group textarea {
   width: 100%;
-  min-width: 0;
   padding: 0.85rem;
 
   border: 1px solid var(--color-border);
@@ -693,18 +690,11 @@ figure img {
   border-color: var(--color-primary);
 }
 
-.submit-button {
-  width: 100%;
-}
-
-
 /* ------------------------------------------------
-   16. TABLET AND SMALL LAPTOP
-   Minimum width: 48rem (768px)
+   14. TABLET AND SMALL LAPTOP (min-width: 48rem)
    ------------------------------------------------ */
 
 @media (min-width: 48rem) {
-
   .header-inner {
     flex-direction: row;
     flex-wrap: wrap;
@@ -715,17 +705,11 @@ figure img {
   }
 
   .hero {
-    grid-template-columns:
-      minmax(0, 1.2fr)
-      minmax(250px, 0.8fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
   }
 
-  /* About page template areas */
   .about-layout {
-    grid-template-columns:
-      minmax(0, 1.6fr)
-      minmax(240px, 0.8fr);
-
+    grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.8fr);
     grid-template-areas:
       "story sidebar"
       "motivation sidebar"
@@ -733,9 +717,7 @@ figure img {
   }
 
   .contact-layout {
-    grid-template-columns:
-      minmax(240px, 0.8fr)
-      minmax(0, 1.4fr);
+    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.4fr);
   }
 
   .contact-form {
@@ -745,17 +727,13 @@ figure img {
   .submit-button {
     width: auto;
   }
-
 }
 
-
 /* ------------------------------------------------
-   17. LARGE SCREENS
-   Minimum width: 64rem (1024px)
+   15. LARGE SCREENS (min-width: 64rem)
    ------------------------------------------------ */
 
 @media (min-width: 64rem) {
-
   .container {
     padding-block: var(--space-5);
   }
@@ -773,23 +751,19 @@ figure img {
   }
 
   .projects-grid {
-    grid-template-columns:
-      repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   }
 
   .about-layout {
     gap: 2.5rem;
   }
-
 }
 
-
 /* ------------------------------------------------
-   18. SMALL SCREEN ADJUSTMENTS
+   16. SMALL SCREENS (max-width: 30rem)
    ------------------------------------------------ */
 
 @media (max-width: 30rem) {
-
   .container {
     width: min(100% - 1.25rem, var(--container-width));
   }
@@ -807,18 +781,23 @@ figure img {
     font-size: 0.9rem;
   }
 
-  .hero-actions {
+  .hero-actions,
+  .project-links {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .hero-actions .button {
+  .hero-actions .button,
+  .project-links .button {
     width: 100%;
+  }
+
+  .project-image--screenshot {
+    padding: 0.5rem;
   }
 
   .contact-details,
   .contact-form-section {
     padding: 1rem;
   }
-
 }
